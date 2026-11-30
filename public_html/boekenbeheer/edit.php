@@ -73,6 +73,8 @@ $boek = $statement->fetch();
             </option>
             <option value="educatief" <?php if($boek['category'] === 'educatief') {echo 'selected';} ?>>Educatief
             </option>
+            <option value="fantasy" <?php if($boek['category'] === 'fantasy') {echo 'selected';} ?>>Fantasy
+            </option>
         </select>
 
 

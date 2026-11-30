@@ -99,7 +99,7 @@ if (count($books) > 0) {
         <?php
 
 } else {
-    echo '<p class="books-empty">Er zijn geen nog geen boeken ingevoerd.</p>';
+    echo '<p class="books-empty">Er zijn nog geen boeken ingevoerd.</p>';
 }
 ?>
 

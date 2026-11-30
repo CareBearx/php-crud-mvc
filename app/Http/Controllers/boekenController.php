@@ -46,7 +46,7 @@ if ($action == 'create') {
         $errors[] = 'Beschrijving is verplicht en mag maximaal 1000 tekens bevatten';
     }
 
-    if (filter_var($amount, FILTER_VALIDATE_INT) === false || $amount < 0) {
+    if (filter_var($amount, FILTER_VALIDATE_INT) === false || $amount < 0 || $amount > 1000) {
         
         $errors[] = 'Vul een geldig aantal in';
     } 
@@ -58,20 +58,22 @@ if ($action == 'create') {
 
     // Stap 6: Als er fouten zijn: fouten tonen en stoppen
 
-    if($errors !== []) {
-    http_response_code(422);
-    echo '<h1> Controleer uw formulier </h1><ul>';
+ 
+ if ($errors !== []) {
+    http_response_code(400);
 
-        foreach($errors as $error) {
-            echo '<li>' . $error . '</li>';
-        }
+    echo '<h1>Controleer uw formulier</h1><ul>';
 
-        echo '</ul>';
-        ?>
-<a href="<?= $base_url; ?>/index.php">Terug</a>
-<?php
-        exit;
+    foreach ($errors as $error) {
+        echo '<li>' . $error . '</li>';
     }
+
+    echo '</ul>';
+
+    echo '<a href="' . $base_url . 'public_html/boekenbeheer/edit.php?id=' . $id . '">Terug</a>';
+
+    exit;
+}
 
 
     // Stap 7: INSERT-query schrijven met placeholders
@@ -138,7 +140,7 @@ if ($action == 'edit') {
     ];
 
     // Stap 5: Eventuele fouten opslaan in $errors
-    
+
    $errors = [];
 
     if ($name == '' || strlen($name) > 100) {
@@ -149,7 +151,7 @@ if ($action == 'edit') {
         $errors[] = 'Beschrijving is verplicht en mag maximaal 1000 tekens bevatten';
     }
 
-    if (filter_var($amount, FILTER_VALIDATE_INT) === false || $amount < 0) {
+    if (filter_var($amount, FILTER_VALIDATE_INT) === false || $amount < 0 || $amount > 1000) {
         
         $errors[] = 'Vul een geldig aantal in';
     } 
@@ -161,20 +163,21 @@ if ($action == 'edit') {
 
     // Stap 6: Als er fouten zijn: fouten tonen en stoppen
 
-    if($errors !== []) {
-    http_response_code(455);
-    echo '<h1> Controleer uw formulier </h1><ul>';
+ if ($errors !== []) {
+    http_response_code(400);
 
-        foreach($errors as $error) {
-            echo '<li>' . $error . '</li>';
-        }
+    echo '<h1>Controleer uw formulier</h1><ul>';
 
-        echo '</ul>';
-        ?>
-<a href="<?= $base_url; ?>/index.php">Terug</a>
-<?php
-        exit;
+    foreach ($errors as $error) {
+        echo '<li>' . $error . '</li>';
     }
+
+    echo '</ul>';
+
+    echo '<a href="' . $base_url . 'public_html/boekenbeheer/edit.php?id=' . $id . '">Terug</a>';
+
+    exit;
+}
 
     // Stap 7: Update-query schrijven met placeholders
     $query = '
