@@ -1,30 +1,35 @@
+:root {
+    --primary: #596b88;
+    --secondary: #f6bd5d;
+    --tertiary: #fff1f0;
+    --accent: #ef6258;
+
+    --radius: 8px;
+    --shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-     font-family: Arial, sans-serif;
+    font-family: Arial, sans-serif;
 }
 
+body {
+    background-color: var(--tertiary);
+}
+
+/* HEADER */
+
 header {
-    background-color: #596b88;
+    background-color: var(--primary);
     display: flex;
     align-items: center;
     padding: 15px 35px;
-    border-bottom: 5px solid #f6bd5d;
+    border-bottom: 5px solid var(--secondary);
 }
 
-header h1 {
-    margin-left: 5px;
-    color: white;
-    font-size: 25px;
-    font-weight: 700;
-    letter-spacing: 1px;
-
-    border-left: 5px solid #F7B955;
-    padding-left: 10px;
-}
-
-.header-container{
+.header-container {
     display: flex;
     align-items: center;
 }
@@ -35,9 +40,15 @@ header img {
 }
 
 header h1 {
-    margin-left: 25px;
+    margin-left: 10px;
+    padding-left: 10px;
+
     color: white;
     font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    border-left: 5px solid var(--secondary);
 }
 
 header ul {
@@ -53,19 +64,193 @@ header li {
 header a {
     text-decoration: none;
     color: white;
+
     font-size: 20px;
     padding: 5px 10px;
-    border-radius: 6px;
-    transition: 0.4s;
+
+    background-color: var(--primary);
+    border-radius: var(--radius);
+
+    transition: 0.3s;
 }
 
 header a:hover {
-    background-color: #ef6258;
+    background-color: var(--accent);
+}
+
+/* PAGE TITLE */
+
+.page-title {
+    color: var(--primary);
+    margin-top: 40px;
+    font-size: 28px;
+    text-align: center;
+}
+
+/* BOOKS OVERVIEW TABLE */
+
+.table-container {
+    max-width: 800px;
+    max-height: 700px;
+    margin: 60px auto;
+
+    overflow-y: auto;
+
+    background-color: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid #cbd5e1;
+}
+
+thead {
+    background-color: var(--primary);
     color: white;
 }
 
-.table-container {
-    width: 700px;
-    margin: 30px auto;
-    overflow-y: auto;
+tbody tr:hover {
+    background-color: var(--tertiary);
+}
+
+td a {
+    color: var(--primary);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+td a:hover {
+    color: var(--accent);
+}
+
+/* EMPTY MESSAGE */
+
+.books-empty {
+    max-width: 800px;
+    margin: 60px auto;
+    padding: 2rem;
+
+    background-color: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+
+    text-align: center;
+    color: var(--primary);
+    font-style: italic;
+}
+
+/* CONFIRM MESSAGE */
+
+.confirm {
+    max-width: 800px;
+    margin: 40px auto -40px;
+    padding: 12px 20px;
+
+    background-color: rgba(239, 98, 88, 0.2);
+    color: black;
+
+    border-left: 5px solid var(--secondary);
+    border-radius: var(--radius);
+
+    animation: fadeOut 1s ease 3s forwards;
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+/* FORM */
+
+.form-container {
+    width: 450px;
+    margin: 60px auto;
+    padding: 30px;
+
+    background-color: white;
+    border-top: 5px solid var(--primary);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+h2 {
+    color: black;
+    padding-bottom: 20px;
+}
+
+form label {
+    display: block;
+    margin: 10px 0 6px;
+
+    font-weight: bold;
+    color: var(--primary);
+}
+
+form input,
+form textarea,
+form select {
+    width: 100%;
+    padding: 10px;
+
+    border: 1px solid #ccc;
+    border-radius: var(--radius);
+
+    font-size: 15px;
+}
+
+form textarea {
+    resize: vertical;
+}
+
+form input:focus,
+form textarea:focus,
+form select:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.delete-button {
+    background-color: var(--accent);
+}
+
+form button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+
+    background-color: var(--primary);
+    color: white;
+
+    border: none;
+    border-radius: var(--radius);
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 5px;
+}
+
+form a {
+    text-decoration: none;
+    color: var(--tertiary);
 }

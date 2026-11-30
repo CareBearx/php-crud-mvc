@@ -2,10 +2,10 @@
 
 
 
-$dbHost = 'localhost';
-$dbName = 'storingapp';
-$dbUser = 'root';
+$dbHost = '';
+$dbName = '';
+$dbUser = '';
 $dbPass = '';
 
 
-$base_url = 'http://localhost/storingapp';
+$base_url = '';
